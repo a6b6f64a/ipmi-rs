@@ -4,6 +4,13 @@
 
 use crate::connection::{EncodeIpmiCommand, IpmiCommand, NetFn};
 
+pub mod information;
+pub use information::{
+    BoardInfoArea, ChassisInfoArea, CommonHeader, CustomFields, CustomFieldsIter, FruDecodeError,
+    FruEncodeError, FruField, FruInformation, FruInformationRef, MfgDateTime, MultiRecord,
+    MultiRecords, MultiRecordsIter, OemRecord, ProductInfoArea, DEFAULT_FRU_INFORMATION_CAPACITY,
+};
+
 /// Errors from parsing a successful FRU command response.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum FruResponseError {
